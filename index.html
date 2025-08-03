@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitoterapia e Fitofármacos no SUS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .keywords {
+            background: #f8f9ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .keywords h2 {
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .keyword-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .keyword-tag {
+            background: linear-gradient(45deg, #4299e1, #3182ce);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+
+        .keyword-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+        }
+
+        .section-title {
+            color: #2d3748;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .intro-section {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            color: white;
+            border-left: 5px solid #2f855a;
+        }
+
+        .history-section {
+            background: linear-gradient(45deg, #ed8936, #dd6b20);
+            color: white;
+            border-left: 5px solid #c05621;
+        }
+
+        .concepts-section {
+            background: linear-gradient(45deg, #4299e1, #3182ce);
+            color: white;
+            border-left: 5px solid #2c5282;
+        }
+
+        .prescription-section {
+            background: linear-gradient(45deg, #9f7aea, #805ad5);
+            color: white;
+            border-left: 5px solid #553c9a;
+        }
+
+        .policy-section {
+            background: linear-gradient(45deg, #f56565, #e53e3e);
+            color: white;
+            border-left: 5px solid #c53030;
+        }
+
+        .definition-box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid rgba(255,255,255,0.3);
+        }
+
+        .plant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .plant-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+
+        .plant-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .plant-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .classification-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .classification-table th,
+        .classification-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .classification-table th {
+            background: rgba(255,255,255,0.1);
+            font-weight: bold;
+        }
+
+        .list-style {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .list-style li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .list-style li:before {
+            content: "🌿";
+            position: absolute;
+            left: 0;
+        }
+
+        .summary-box {
+            background: linear-gradient(45deg, #2d3748, #4a5568);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .summary-box h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .keyword-tags {
+                justify-content: center;
+            }
+            
+            .content-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌿 Fitoterapia e Fitofármacos no SUS</h1>
+            <p>Aplicação de Plantas Medicinais no Sistema Único de Saúde</p>
+        </div>
+
+        <div class="keywords">
+            <h2>🧠 Palavras-chave</h2>
+            <div class="keyword-tags">
+                <span class="keyword-tag">Fitoterapia</span>
+                <span class="keyword-tag">Medicamento fitoterápico</span>
+                <span class="keyword-tag">Fitocomplexo</span>
+                <span class="keyword-tag">Plantas medicinais</span>
+                <span class="keyword-tag">Prescrição farmacêutica</span>
+                <span class="keyword-tag">Atenção farmacêutica</span>
+                <span class="keyword-tag">PNPMF</span>
+                <span class="keyword-tag">PNPIC</span>
+                <span class="keyword-tag">Farmácia Viva</span>
+                <span class="keyword-tag">RENISUS</span>
+                <span class="keyword-tag">RENAME</span>
+                <span class="keyword-tag">Etnofarmacologia</span>
+            </div>
+        </div>
+
+        <div class="content-card intro-section">
+            <h2 class="section-title">📌 1. Introdução: A Fitoterapia no Brasil 🇧🇷</h2>
+            <div class="definition-box">
+                <strong>Fitoterapia:</strong> uso terapêutico de plantas medicinais, com forte base cultural e histórica.
+            </div>
+            <p>No Brasil, a fitoterapia é respaldada por importantes políticas públicas:</p>
+            <ul class="list-style">
+                <li><strong>PNPMF</strong> - Política Nacional de Plantas Medicinais e Fitoterápicos</li>
+                <li><strong>PNPIC</strong> - Política Nacional de Práticas Integrativas e Complementares</li>
+            </ul>
+            <p>É um recurso importante no SUS, voltado à promoção da saúde e prevenção de doenças, propondo um cuidado humanizado e centrado na pessoa.</p>
+        </div>
+
+        <div class="content-card history-section">
+            <h2 class="section-title">📌 2. História e Evolução 🌎</h2>
+            <p>A fitoterapia está presente desde civilizações antigas: China (Shen Nung), Egito, Grécia, Roma e Índia.</p>
+            
+            <div class="definition-box">
+                <p>🌍 <strong>Amplamente utilizada</strong> em várias culturas e hoje cada vez mais aceita pela população.</p>
+            </div>
+            
+            <p><strong>Desafios atuais:</strong></p>
+            <ul class="list-style">
+                <li>Transmissão oral do saber popular ameaçada pela aculturação</li>
+                <li>Mulheres e comunidades carentes são os maiores repositórios desse conhecimento</li>
+                <li>A fitoterapia envolve valores, crenças e tradições, indo além da farmacologia</li>
+            </ul>
+        </div>
+
+        <div class="content-card concepts-section">
+            <h2 class="section-title">📌 3. Conceitos-chave 📖</h2>
+            <div class="definition-box">
+                <p><strong>🌱 Planta medicinal:</strong> qualquer planta usada para fins terapêuticos.</p>
+            </div>
+            <div class="definition-box">
+                <p><strong>🧪 Fitoterápico:</strong> produto à base de planta medicinal, mas sem substância isolada.</p>
+            </div>
+            <div class="definition-box">
+                <p><strong>💊 Medicamento fitoterápico:</strong> fitoterápico validado cientificamente (segurança, eficácia, padronização, reprodutibilidade).</p>
+            </div>
+        </div>
+
+        <div class="content-card prescription-section">
+            <h2 class="section-title">📌 4. Prescrição Fitoterápica 💊</h2>
+            <p><strong>A prescrição deve considerar:</strong></p>
+            <ul class="list-style">
+                <li>Nome botânico 🌿</li>
+                <li>Tipo de extrato (seco, fluido…)</li>
+                <li>Padronização e forma farmacêutica</li>
+                <li>Dose e modo de uso</li>
+            </ul>
+            
+            <div class="definition-box">
+                <p>✅ <strong>Resolução CFF 546/2011</strong> autoriza farmacêuticos a indicarem fitoterápicos isentos de prescrição, com:</p>
+                <ul class="list-style">
+                    <li>Objetivo educativo, preventivo e de promoção da saúde</li>
+                    <li>Base em evidência científica, ética e segurança</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h2 class="section-title">📌 5. Fitocomplexo 🌱</h2>
+            <p>Mistura natural de substâncias bioativas de uma planta, atuando em conjunto.</p>
+            
+            <div class="definition-box">
+                <p>🧪 <strong>É o diferencial terapêutico da fitoterapia</strong> — "ação em bloco".</p>
+            </div>
+            
+            <p><strong>Características:</strong></p>
+            <ul class="list-style">
+                <li>Pode ter efeitos sinérgicos, antagônicos ou interações farmacocinéticas</li>
+                <li><strong>Vantagem:</strong> multipotência em casos clínicos complexos</li>
+                <li><strong>Desvantagem:</strong> risco de ser visto como "remédio para tudo"</li>
+            </ul>
+        </div>
+
+        <div class="content-card concepts-section">
+            <h2 class="section-title">📌 6. Classificação Terapêutica dos Fitoterápicos 🧩</h2>
+            <p>Segundo Fintelmann e Weiss, temos 4 categorias:</p>
+            
+            <table class="classification-table">
+                <thead>
+                    <tr>
+                        <th>Categoria</th>
+                        <th>Aplicação</th>
+                        <th>Exemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🥇 1</td>
+                        <td>Fitoterápico como primeira escolha</td>
+                        <td>Hepatite tóxica</td>
+                    </tr>
+                    <tr>
+                        <td>🥈 2</td>
+                        <td>Substituição do sintético</td>
+                        <td>Ansiedade leve</td>
+                    </tr>
+                    <tr>
+                        <td>🧩 3</td>
+                        <td>Coadjuvante</td>
+                        <td>Doenças respiratórias</td>
+                    </tr>
+                    <tr>
+                        <td>❌ 4</td>
+                        <td>Inadequado</td>
+                        <td>Câncer primário</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="content-card prescription-section">
+            <h2 class="section-title">📌 7. Atenção Farmacêutica em Fitoterapia 🧑‍⚕️</h2>
+            <p>O farmacêutico deve integrar conhecimentos científico, tradicional e popular.</p>
+            
+            <div class="definition-box">
+                <p><strong>Envolvimento na cadeia produtiva:</strong> cultivo → extração → uso</p>
+            </div>
+            
+            <p>Promove o uso racional da fitoterapia, contribuindo para o SUS e saúde pública.</p>
+        </div>
+
+        <div class="content-card policy-section">
+            <h2 class="section-title">📌 8. Política de Medicamentos no SUS 📦</h2>
+            <div class="definition-box">
+                <p><strong>RENAME:</strong> Relação Nacional de Medicamentos Essenciais — inclui 12 fitoterápicos desde 2012.</p>
+            </div>
+            <div class="definition-box">
+                <p><strong>RENISUS:</strong> lista com 71 plantas medicinais com potencial de uso no SUS.</p>
+            </div>
+            
+            <p><strong>✅ Exemplos de plantas na RENAME:</strong></p>
+            <div class="plant-grid">
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <span class="keyword-tag">Alcachofra</span>
+                    <span class="keyword-tag">Aroeira</span>
+                    <span class="keyword-tag">Babosa</span>
+                    <span class="keyword-tag">Espinheira-santa</span>
+                    <span class="keyword-tag">Guaco</span>
+                    <span class="keyword-tag">Salgueiro</span>
+                    <span class="keyword-tag">Hortelã</span>
+                    <span class="keyword-tag">Plantago</span>
+                    <span class="keyword-tag">Isoflavona de soja</span>
+                    <span class="keyword-tag">Unha-de-gato</span>
+                    <span class="keyword-tag">Garra do diabo</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h2 class="section-title">📌 9. Exemplos Detalhados de Fitoterápicos 🌿</h2>
+            
+            <div class="plant-grid">
+                <div class="plant-card">
+                    <div class="plant-title">🥬 Alcachofra</div>
+                    <p><strong>Uso:</strong> distúrbios gastrointestinais, obesidade, colesterol, constipação, antianêmico.</p>
+                    <p><strong>Ações:</strong> colerética, colagoga, hepatoprotetora, antioxidante, antimicrobiana.</p>
+                    <p><strong>Contraindicação:</strong> obstrução biliar; reações alérgicas; lactação.</p>
+                </div>
+
+                <div class="plant-card">
+                    <div class="plant-title">🌳 Aroeira</div>
+                    <p><strong>Uso:</strong> úlceras, doenças urogenitais, infecções.</p>
+                    <p><strong>Ações:</strong> anti-inflamatória, antimicrobiana, antioxidante, cicatrizante.</p>
+                    <p><strong>Cuidado:</strong> reações alérgicas tópicas.</p>
+                </div>
+
+                <div class="plant-card">
+                    <div class="plant-title">🌵 Babosa (Aloe vera)</div>
+                    <p><strong>Uso:</strong> cicatrização, queimaduras, acne, psoríase.</p>
+                    <p><strong>Ações:</strong> antioxidante, antitumoral, anti-inflamatória, hipoglicemiante.</p>
+                    <p><strong>Contraindicações:</strong> gravidez, lactação, uso oral (risco hepático).</p>
+                </div>
+
+                <div class="plant-card">
+                    <div class="plant-title">🌿 Espinheira-santa</div>
+                    <p><strong>Uso:</strong> gastrite, úlcera, pressão alta, flora intestinal.</p>
+                    <p><strong>Ações:</strong> antiulcerogênica, antimicrobiana, antifúngica.</p>
+                    <p><strong>Contraindicação:</strong> gestação, lactação, álcool.</p>
+                </div>
+
+                <div class="plant-card">
+                    <div class="plant-title">🐾 Garra do diabo</div>
+                    <p><strong>Uso:</strong> artrite, febre, problemas gastrointestinais.</p>
+                    <p><strong>Ações:</strong> anti-inflamatória, analgésica, diurética.</p>
+                    <p><strong>Tolerância:</strong> bem tolerada, mas pode causar zumbido ou distúrbios digestivos.</p>
+                </div>
+
+                <div class="plant-card">
+                    <div class="plant-title">🍃 Guaco</div>
+                    <p><strong>Uso:</strong> asma, gripe, bronquite.</p>
+                    <p><strong>Ações:</strong> broncodilatadora, expectorante.</p>
+                    <p><strong>Cuidado:</strong> uso em crianças < 2 anos e anticoagulantes.</p>
+                </div>
+
+                <div class="plant-card">
+                    <div class="plant-title">🌱 Hortelã</div>
+                    <p><strong>Uso:</strong> cólicas, digestão lenta, dores de cabeça.</p>
+                    <p><strong>Ações:</strong> antimicrobiana, antifúngica, antiespasmódica.</p>
+                    <p><strong>Cuidado:</strong> óleo essencial tóxico se mal dosado; contraindicado em colecistite.</p>
+                </div>
+
+                <div class="plant-card">
+                    <div class="plant-title">🌸 Isoflavona de soja</div>
+                    <p><strong>Uso:</strong> menopausa, osteoporose, colesterol.</p>
+                    <p><strong>Ações:</strong> estrogênica, antitumoral, antioxidante.</p>
+                    <p><strong>Contraindicado:</strong> grávidas, lactantes, crianças.</p>
+                </div>
+
+                <div class="plant-card">
+                    <div class="plant-title">🌿 Plantago</div>
+                    <p><strong>Uso:</strong> adstringente, cicatrizante, anti-inflamatório.</p>
+                    <p><strong>Cuidado:</strong> doses altas (náuseas, vômitos, reações cutâneas).</p>
+                </div>
+
+                <div class="plant-card">
+                    <div class="plant-title">🌳 Salgueiro</div>
+                    <p><strong>Uso:</strong> febre, dor, inflamação.</p>
+                    <p><strong>Componente:</strong> contém salicina (semelhante à aspirina).</p>
+                    <p><strong>Potencial:</strong> anti-inflamatório forte.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h2>📚 Sumário</h2>
+            <p>A Fitoterapia, integrada às políticas públicas do SUS, representa uma prática terapêutica eficiente, segura e culturalmente valorizada. Exige conhecimento técnico rigoroso, atenção às interações, toxicidade e escolha consciente das formas farmacêuticas. A atuação do farmacêutico é essencial para garantir o uso racional dos fitoterápicos, promover a saúde e valorizar o saber tradicional, fortalecendo a atenção primária. O conteúdo destaca ainda plantas autorizadas na RENAME e RENISUS e os critérios para prescrição de cada uma.</p>
+        </div>
+    </div>
+</body>
+</html>
